@@ -9,9 +9,11 @@ shader stack). Reference submodules + builder prompt only; no build cycles
 (per the standing BDK staging rule).
 
 Where bobgpu covers the Vulkan/wgpu line and bobgfx the 2D/image line, bobgl
-covers the **OpenGL-lineage graphics layer**: API specification and headers,
-GL loading, windowing/context, and the Mesa implementation line — the
-ingredient set from which bobgl will eventually be combined.
+covers the **GL-style API layer only** (Robert's refinement ruling, Dec 18,
+2026): the API specification/registry and GL loading/bindings — nothing
+else. Windowing/context (GLFW) and implementations (Mesa) are OUT of bobgl's
+scope; both were in the first staging set and were removed by that ruling
+(they remain ordinary upstream projects, simply not bobgl references).
 
 ## Reference submodules (`refs/`)
 
@@ -19,7 +21,5 @@ ingredient set from which bobgl will eventually be combined.
 |---|---|---|
 | refs/glad | Dav1dde/glad | 77b3de37c6ab0bb4ceec49927e1fc8b30634f7a6 |
 | refs/opengl-registry | KhronosGroup/OpenGL-Registry | 6af574a14089ccfee87efe230ebcdd8742859813 |
-| refs/glfw | glfw/glfw | 92dcf4ce74f2e2554a98fea09be7c705c17daa5a |
-| refs/mesa | gitlab.freedesktop.org/mesa/mesa | d2f5f1ee1ecbc67a38ae11231d993c22c271adf3 |
 
 All pins verified against live upstream HEADs at staging time (Dec 18, 2026).

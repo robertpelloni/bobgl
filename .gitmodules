@@ -4,9 +4,3 @@
 [submodule "refs/opengl-registry"]
 	path = refs/opengl-registry
 	url = https://github.com/KhronosGroup/OpenGL-Registry.git
-[submodule "refs/glfw"]
-	path = refs/glfw
-	url = https://github.com/glfw/glfw.git
-[submodule "refs/mesa"]
-	path = refs/mesa
-	url = https://gitlab.freedesktop.org/mesa/mesa.git

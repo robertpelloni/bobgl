@@ -117,15 +117,17 @@ family. Robert ruled Dec 18, 2026 that bobgl stands alone: do NOT fold it
 into bobgfx or bobgpu; they are sibling members (bobgpu = Vulkan/wgpu line,
 bobgfx = 2D/image line, bobgl = OpenGL-lineage graphics layer).
 
-1. **Combine the category.** Take each pinned reference in `refs/` on its
-   own terms first — glad (GL loader generation), OpenGL-Registry (the API
-   specification and XML registry), GLFW (window/context/input), Mesa (the
-   open implementation line) — and design bobgl as the family's single GL
-   layer: spec-driven headers/bindings from the Registry, loader generation
-   in glad's pattern, context/windowing semantics in GLFW's pattern, with
-   Mesa as the implementation reference.
+1. **Combine the category.** bobgl is the **GL-style API layer only**
+   (Robert's refinement ruling, Dec 18, 2026): take each pinned reference in
+   `refs/` on its own terms — glad (GL loader generation) and
+   OpenGL-Registry (the API specification and XML registry) — and design
+   bobgl as the family's single GL-style API layer: spec-driven
+   headers/bindings from the Registry, loader generation in glad's pattern.
+   Windowing/context (e.g. GLFW) and implementations (e.g. Mesa) are
+   explicitly OUT of scope — they were removed from this repo's reference
+   set by the same ruling; do not re-add them.
 2. **Dependency order.** Registry first (it defines the API surface), then
-   loader generation, then context/windowing, then implementation study.
+   loader/binding generation.
 3. **Verification.** Each reference builds/tests standalone before any
    combining; pins are inputs, never edited in place; licences recorded per
    component before absorbing anything. No build cycles run during staging
